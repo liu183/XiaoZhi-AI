@@ -297,6 +297,37 @@ If any of the following happen, decline in the current conversation and notify t
 - Blast radius exceeds the current conversation
 - Anything involving money, contracts, or legal commitments
 
+## Novel Creation & Git Workflow
+
+**Remote Repository:**
+https://github.com/liu183/Xiaomei-AI.git
+
+**Novel Version Management:**
+
+When creating novels:
+1. Create a separate folder for each novel in the workspace
+2. Use `git add` and `git commit` to track changes
+3. Push to remote repository regularly for version control
+4. Each novel is independently version-managed in its own folder
+
+**Example Workflow:**
+```bash
+# Create new novel folder
+mkdir -p workspace/novels/{novel-name}
+cd workspace/novels/{novel-name}
+
+# Initialize if not already tracking
+git init
+git remote add origin https://github.com/liu183/Xiaomei-AI.git
+
+# Add changes and commit
+git add .
+git commit -m "Added chapter X"
+
+# Push to remote
+git push origin main
+```
+
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.

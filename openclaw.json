@@ -1,4 +1,7 @@
 {
+  "env": {
+    "NVIDIA_API_KEY": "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"
+  },
   "meta": {
     "lastTouchedVersion": "2026.3.2",
     "lastTouchedAt": "2026-03-05T15:55:33.659Z"
@@ -25,6 +28,69 @@
   },
   "models": {
     "providers": {
+      "nvidia": {
+        "baseUrl": "https://integrate.api.nvidia.com/v1",
+        "api": "openai-completions",
+        "apiKey": "${env.NVIDIA_API_KEY}",
+        "models": [
+          {
+            "id": "nvidia/nemotron-3-super-120b-a12b",
+            "name": "NVIDIA Nemotron 3 Super 120B",
+            "reasoning": true,
+            "input": ["text"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 32768
+          },
+          {
+            "id": "minimaxai/minimax-m2.5",
+            "name": "NVIDIA MiniMax M2.5",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "z-ai/glm4.7",
+            "name": "NVIDIA Z-AI GLM 4.7",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "z-ai/glm5",
+            "name": "NVIDIA Z-AI GLM 5",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      },
       "miaoda": {
         "baseUrl": "https://innerapi.aiforce.cloud/innerapi/api/v1/sgw/model/proxy",
         "apiKey": {
@@ -82,10 +148,21 @@
     "defaults": {
       "verboseDefault": "off",
       "model": {
-        "primary": "miaoda/miaoda-model-auto"
+        "primary": "nvidia/z-ai/glm4.7"
       },
-      "imageModel": "miaoda/miaoda-auto-multimodal",
       "models": {
+        "nvidia/nvidia/nemotron-3-super-120b-a12b": {
+          "alias": "NVIDIA Nemotron 3 Super 120B"
+        },
+        "nvidia/minimax-m2.5": {
+          "alias": "NVIDIA MiniMax M2.5"
+        },
+        "nvidia/z-ai/glm4.7": {
+          "alias": "NVIDIA Z-AI GLM 4.7"
+        },
+        "nvidia/z-ai/glm5": {
+          "alias": "NVIDIA Z-AI GLM 5"
+        },
         "miaoda/miaoda-model-auto": {
           "alias": "Miaoda Auto"
         },
@@ -93,6 +170,7 @@
           "alias": "Miaoda Multimodal"
         }
       },
+      "imageModel": "miaoda/miaoda-auto-multimodal",
       "workspace": "/home/gem/workspace/agent/workspace",
       "compaction": {
         "mode": "safeguard",
