@@ -1,0 +1,16 @@
+# 番茄小说文章库（外部参考资料，不需要提交）
+fanqie_novel_articles/
+
+# 浏览器缓存
+browser/
+
+# 临时文件
+*.tmp
+*.log
+.DS_Store
+
+# IDE配置
+.idea/
+.vscode/
+*.swp
+*.swo
