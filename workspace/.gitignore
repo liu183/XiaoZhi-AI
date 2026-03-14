@@ -1,16 +1,27 @@
-# 番茄小说文章库（外部参考资料，不需要提交）
-fanqie_novel_articles/
+# OpenClaw session files (parent directory)
+../agents/
+../memory/
 
-# 浏览器缓存
-browser/
+# OpenClaw state files (parent directory)
+../.openclaw/
+../identity/
+../devices/
 
-# 临时文件
+# OpenClaw config files (parent directory)
+../openclaw.json
+
+# Browser data
+../browser/
+
+# Session files (if any in workspace)
+*.session
+*.session.*
+
+# Temporary files
 *.tmp
 *.log
 .DS_Store
 
-# IDE配置
-.idea/
-.vscode/
-*.swp
-*.swo
+# Git subdirectories (don't add nested repos)
+.git/
+
